@@ -59,9 +59,9 @@
     <div class="uptime-bar">
       <span>STATUS: PENDING PRJ-006</span>
       <span>|</span>
-      <span>DEFINED: 2026-06-19</span>
+      <span>STAGE 0: PDF-TO-AUDIO IN SCOPE</span>
       <span>|</span>
-      <span>WORK STARTED: NO</span>
+      <span>DEFINED: 2026-06-19</span>
     </div>
   </header>
 
@@ -73,50 +73,56 @@
   <div class="prj-title">Offline Podcast Generator</div>
 
   <div class="body-text">
-    <p>Use the fine-tuned Project 6 domain model as the judgment and voice layer in a pipeline that generates podcast scripts from Gmail folders and curated articles. The operator's commercial takes on the week's news, in a trained voice, generated locally.</p>
-    <p>This project reuses infrastructure already built: Gmail API (PRJ-006), podcast pipeline patterns (PRJ-003/004), and the chat infrastructure (PRJ-001). The missing piece is the fine-tuned voice model.</p>
+    <p>Use the fine-tuned PRJ-006 domain model as the judgment and voice layer in a fully offline pipeline that generates commercial podcast scripts and local audio from curated reading material. Separate from the live daily four-feed podcast pipeline (<code>PRJ-003</code> / <code>PRJ-018</code>).</p>
+    <p>Reuses infrastructure already built: Gmail ingestion patterns (PRJ-006), multi-pass pipeline design (PRJ-003), and local Kokoro TTS.</p>
   </div>
 
   <div class="section-label">Planned Architecture</div>
 
   <div class="block">
+    <div class="block-label">Stage 0: Existing Base Layer (Added to Scope 2026-11-23)</div>
+    <div class="block-title">PDF-TO-AUDIO READING WATCHER</div>
+    <div class="block-body">Existing <code>pdf_to_md_watch.sh</code> + Kokoro TTS + <code>pdf_audio_qa.py</code> watcher formally included as Stage 0 infrastructure, pending read-only host audit (<code>D3</code>).</div>
+  </div>
+
+  <div class="block">
     <div class="block-label">Stage 1: Ingestion</div>
-    <div class="block-title">GMAIL API PULL</div>
-    <div class="block-body">Reuse extract_gmail.py. Pull last 7–14 days from target labels on demand: commercial reading, curated newsletters, deal/market news. Not one-off corpus extraction.</div>
+    <div class="block-title">CURATED READING PULL</div>
+    <div class="block-body">Pull last 7–14 days from target labels on demand: commercial reading, curated newsletters, deal/market news. Not one-off corpus extraction.</div>
   </div>
 
   <div class="block">
     <div class="block-label">Stage 2: Consolidation</div>
     <div class="block-title">THEME GROUPING + BRIEFING</div>
-    <div class="block-body">Group by theme: pricing trends, SaaS metrics, AI in commercial. Extract key claims. Produce structured briefing. Vanilla model handles this; summarisation, not judgment.</div>
+    <div class="block-body">Group by theme: pricing trends, SaaS metrics, AI in commercial. Extract key claims. Produce structured briefing. Vanilla local model handles summarisation, not judgment.</div>
   </div>
 
   <div class="block">
-    <div class="block-label">Stage 3: Script Generation</div>
-    <div class="block-title">FINE-TUNED VOICE MODEL</div>
-    <div class="block-body">Feed briefing to PRJ-006. Output: what matters, what's overhyped, the non-obvious commercial implication. This is where the voice model earns its place.</div>
+    <div class="block-label">Stage 3: Script Generation &amp; Synthesis</div>
+    <div class="block-title">FINE-TUNED VOICE MODEL + KOKORO TTS</div>
+    <div class="block-body">Feed briefing to PRJ-006 for operator-matched commercial takes, then synthesise offline via Kokoro TTS (Edge TTS disabled by code path, pending <code>D2</code>).</div>
   </div>
 
-  <div class="section-label">Prerequisites</div>
+  <div class="section-label">Open Gates (D1–D3)</div>
 
-  <div class="prereq"><span class="p-num">1.</span>PRJ-006 voice model producing clearly operator-matched responses (requires my_answers.md completion)</div>
-  <div class="prereq"><span class="p-num">2.</span>At least 5–10 past script examples added to training data as output format reference</div>
-  <div class="prereq"><span class="p-num">3.</span>Gmail label structure mapped for commercial reading material</div>
+  <div class="prereq"><span class="p-num">D1.</span>PRJ-006 voice model quality sign-off (blocked until PRJ-006 <code>D1</code> eval passes and operator voice is confirmed)</div>
+  <div class="prereq"><span class="p-num">D2.</span>Confirm Kokoro-only TTS policy with Edge TTS disabled in code</div>
+  <div class="prereq"><span class="p-num">D3.</span>Complete read-only host check of <code>pdf_audio_qa.py</code> and launchd paths before Stage 0 audit</div>
 
   <div class="notice">
-    This project cannot start until PRJ-006 has a recognisable voice. The model must match the operator's voice before being pointed at a live feed. Running it earlier produces output that sounds like a good generic CCO, which is not the goal.
+    Stage 1 cannot start until PRJ-006 has a recognisable operator voice. Running it earlier produces output that sounds like a generic CCO, which is not the goal.
   </div>
 
   <div class="tag">VOICE MODEL</div>
-  <div class="tag">GMAIL API</div>
+  <div class="tag">KOKORO TTS</div>
+  <div class="tag">STAGE 0</div>
   <div class="tag">PODCAST</div>
   <div class="tag">BLOCKED</div>
-  <div class="tag">REUSES PRJ-003/004/006</div>
 
   <footer>
     <div class="footer-row">
       <span>DOOMSDAY COMPUTE // PRJ-007</span>
-      <span>BLOCKED / WAITING ON PRJ-006</span>
+      <span>BLOCKED ON PRJ-006 // STAGE 0 IN SCOPE</span>
     </div>
   </footer>
 

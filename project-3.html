@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DOOMSDAY COMPUTE // PRJ-003 SCRIPT QUALITY</title>
+<title>DOOMSDAY COMPUTE // PRJ-003 MULTI-PASS PIPELINE</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
   :root {
@@ -27,7 +27,7 @@
   .uptime-bar { margin-top:10px; font-size:10px; color:var(--text-dim); border-top:1px solid var(--border); padding-top:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
   .uptime-bar span { color:var(--green-hi); }
   .nav-back { margin:18px 0 0; font-size:10px; }
-  .nav-back a { color:var(--amber-dim); text-decoration:none; letter-spacing:2px; text-transform:uppercase; border:1px solid var(--border); padding:2px 8px; }
+  .nav-back a { color:var(--amber-dim); text-decoration:none; letter-spacing:2px; text-transform:uppercase; border:1px solid var(--border); padding:2px 8px; margin-right:8px; }
   .nav-back a:hover { color:var(--amber); border-color:var(--amber-dim); }
   .section-label { font-size:10px; letter-spacing:5px; color:var(--text-dim); text-transform:uppercase; border-bottom:1px solid var(--border); padding-bottom:4px; margin:28px 0 16px; }
   .prj-id { font-size:10px; color:var(--text-dim); letter-spacing:3px; margin-bottom:4px; }
@@ -43,8 +43,8 @@
   .tag { display:inline-block; font-size:9px; letter-spacing:2px; padding:1px 5px; border:1px solid var(--border); color:var(--text-dim); margin-top:8px; margin-right:4px; text-transform:uppercase; }
   .notice { border:1px solid var(--amber-dim); background:var(--amber-lo); padding:10px 14px; margin:20px 0; font-size:11px; color:var(--amber); line-height:1.7; }
   .notice::before { content:'[NOTE] '; color:var(--amber-dim); }
-  .quality-row { display:flex; gap:12px; margin-top:4px; }
-  .quality-card { flex:1; border:1px solid var(--border); padding:10px 12px; }
+  .quality-row { display:flex; gap:12px; margin-top:4px; flex-wrap:wrap; }
+  .quality-card { flex:1; min-width:150px; border:1px solid var(--border); padding:10px 12px; }
   .quality-card .feed { font-size:9px; letter-spacing:3px; color:var(--text-dim); text-transform:uppercase; margin-bottom:4px; }
   .quality-card .score { font-family:'VT323',monospace; font-size:28px; color:var(--amber); line-height:1; }
   .quality-card .note { font-size:10px; color:var(--text-dim); margin-top:4px; line-height:1.5; }
@@ -84,6 +84,9 @@
   .merge-bar { position:absolute; top:36px; left:19%; right:19%; height:1px; background:var(--border); }
   .merge-stem { position:absolute; top:36px; left:50%; width:1px; height:16px; background:var(--border); transform:translateX(-50%); }
   .merge-arrow { position:absolute; bottom:0; left:calc(50% - 5px); width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:7px solid var(--border); }
+  .node-qa { border-color:var(--green); background:#0c140a; }
+  .node-qa .node-tag { color:var(--green-hi); }
+  .node-qa .node-title { color:var(--green-hi); text-shadow:0 0 8px rgba(106,170,74,0.3); }
   .node-tts { border-color:#3a1a50; background:#0e0814; }
   .node-tts .node-tag { color:#5a2a78; }
   .node-tts .node-title { color:#9b6abf; text-shadow:0 0 8px rgba(155,106,191,0.3); }
@@ -99,37 +102,42 @@
 
   <header>
     <div class="site-id">DOOMSDAY COMPUTE<span class="cursor"></span></div>
-    <div class="site-sub">Project Detail // PRJ-003 Script Quality Engineering</div>
+    <div class="site-sub">Project Detail // PRJ-003 Multi-Pass Pipeline (+ PRJ-018)</div>
     <div class="uptime-bar">
-      <span>STATUS: v5 PRODUCTION</span>
+      <span>STATUS: v5 · 4-PASS PROD</span>
       <span>|</span>
-      <span>FEEDS: 3</span>
+      <span>FEEDS: 4</span>
       <span>|</span>
-      <span>RUNTIME: ~90min/day</span>
+      <span>POSTPROCESS: 2026-11-15</span>
       <span>|</span>
-      <span>CONFIRMED: 2026-06-12</span>
+      <span>LIVE OPS: PRJ-018</span>
     </div>
   </header>
 
-  <div class="nav-back"><a href="index.html">← INDEX</a></div>
+  <div class="nav-back">
+    <a href="index.html">← INDEX</a>
+    <a href="project-4.html">MODEL BASELINE (PRJ-004) →</a>
+    <a href="project-8.html">ARC CACHING (PRJ-008) →</a>
+  </div>
 
   <div class="section-label">Overview</div>
 
-  <div class="prj-id">PRJ-003 // GEMMA SCRIPT QUALITY UPSKILLING <span class="live-badge">v5 PROD</span></div>
-  <div class="prj-title">Multi-Pass Prompt Pipeline</div>
+  <div class="prj-id">PRJ-003 // MULTI-PASS SCRIPT PIPELINE (+ PRJ-018 DAILY OPS) <span class="live-badge">v5 · 4-PASS</span></div>
+  <div class="prj-title">Four-Pass Prompt Pipeline</div>
 
   <div class="body-text">
-    <p>Hypothesis: multi-pass prompting can close the quality gap between Gemma 12B and Claude Sonnet without touching the model. Three structured passes. Confirmed: ~75% of Claude quality at zero marginal inference cost. Theory proved; gap remains at model ceiling.</p>
+    <p>Four-pass local pipeline across four daily feeds (<code>finance</code>, <code>newsletter</code>, <code>creative</code>, <code>DeFi</code>). Originally validated as a three-pass prompt architecture to close the gap between local 12B models and frontier output (~75% of Claude Sonnet quality at zero marginal inference cost), now extended with a fourth QA and novelty-rewriting pass (<code>pass4_qa.py</code> using <code>gemma4:e4b</code>).</p>
+    <p>Canonical script lives at <code>~/Podcasts/shared/write_script.py</code> (<code>POSTPROCESS_VERSION = "2026-11-15"</code>). Ongoing daily cron execution, replay-bench testing, and Tier 1–3 quality patches are governed under <strong>PRJ-018</strong> (Daily Podcast Pipeline).</p>
   </div>
 
-  <div class="section-label">Three Passes</div>
+  <div class="section-label">Four Passes</div>
 
   <div class="block">
     <div class="block-label">Pass 1: Triage</div>
     <div class="block-title">BATCHED EXTRACTION (temp 0.3)</div>
     <div class="block-body">
-      All emails in batches of 8. Short snippet per email (600 chars). Extracts source name, key stories, importance score 1–10. ~170s/batch.<br>
-      Output: structured brief (~1,000 words).
+      Emails batched and scored 1–10 with source attribution and story summaries. Output: structured brief (~1,000 words).<br>
+      CPU-ARC triage batch cache shipped 2026-11-27: <code>SHA-1[:16]</code> of sorted thread IDs → <code>triage_batch_cache_{date}.json</code>.
     </div>
   </div>
 
@@ -137,41 +145,54 @@
     <div class="block-label">Pass 2: Depth</div>
     <div class="block-title">PER-EMAIL ANALYSIS (temp 0.4)</div>
     <div class="block-body">
-      Top 8 emails: max 3 named senders + remaining by body length. One call per email, 2,500 chars input, 150–250 words output.<br>
-      Known issue: Gemma returns 0 words ~30% of calls for political (HCR) and Chinese financial content (Caixin). Retry catches ~half. See PRJ-004 for the fix.
+      Top 8 emails analysed individually (2,500 chars input, 150–250 words output). Hybrid routing from the June 2026 PRJ-004 baseline (<code>DeepSeek-R1:14b</code> for Pass 1+2 on contested/financial feeds) resolves Gemma 0-word filtering failures.
     </div>
   </div>
 
   <div class="block">
     <div class="block-label">Pass 3: Writing</div>
-    <div class="block-title">FINAL SCRIPT (temp 0.7, num_predict 8000)</div>
+    <div class="block-title">FINAL SCRIPT (Gemma4:12b-mlx)</div>
     <div class="block-body">
-      Receives triage brief + depth analyses. Writes spoken script. Post-processing strips markdown.<br>
-      Output: ~1,200–1,300 words. Runtime ~300s.
+      Receives triage brief + depth analyses; writes full spoken script with post-processing and markdown stripping. Fail-closed length guard (<code>PASS3_FAIL_ON_EXHAUSTED_LENGTH = True</code>, PRJ-018 <code>D4</code> closed 2026-11-28).<br>
+      CPU-ARC glossary cache shipped 2026-11-27: <code>SHA-256[:16]</code> of <code>script_text[:6000]</code> → <code>glossary_cache_{date}.json</code>.
     </div>
   </div>
 
-  <div class="section-label">Quality Outcomes (v5 A/B vs Claude Sonnet 4.6)</div>
+  <div class="block">
+    <div class="block-label">Pass 4: QA &amp; Novelty Rewriting</div>
+    <div class="block-title">PASS4_QA.PY (gemma4:e4b)</div>
+    <div class="block-body">
+      Fourth pass checks repetition, structural integrity, and novelty rewriting before audio synthesis (480-second timeout budget).<br>
+      Phase C/A ARC cache patch (<code>arc_cache_pass4_qa.patch</code>, 12/12 tests) and Tier 1/2 deterministic guards staged in PRJ-018 awaiting deploy gate.
+    </div>
+  </div>
+
+  <div class="section-label">Feeds &amp; Baseline A/B Quality (vs Claude Sonnet 4.6)</div>
 
   <div class="quality-row">
     <div class="quality-card">
       <div class="feed">Newsletter</div>
       <div class="score">~65%</div>
-      <div class="note">Prometheus/Bezos conflation present. Major stories missing. Fixed in PRJ-004.</div>
+      <div class="note">Commercial-Excellence feed. Entity conflations resolved by PRJ-004 hybrid baseline.</div>
     </div>
     <div class="quality-card">
       <div class="feed">Finance</div>
       <div class="score">~70%</div>
-      <div class="note">IPO mechanics covered. Missing Saba Capital / best angle. Model ceiling.</div>
+      <div class="note">Capital-Shift feed. Mechanics strong; dedup guards staged in PRJ-018 Tier 2.</div>
     </div>
     <div class="quality-card">
       <div class="feed">Creative</div>
       <div class="score">~75%</div>
-      <div class="note">Attribution correct. Tone warm. Hard ceiling on close reading.</div>
+      <div class="note">Creative-Excellence feed. Attribution clean, warm tone.</div>
+    </div>
+    <div class="quality-card">
+      <div class="feed">DeFi</div>
+      <div class="score">LIVE</div>
+      <div class="note">DeFi-Bootcamp (4th feed). Speculation-check guards in PRJ-018 Tier 3 spec.</div>
     </div>
   </div>
 
-  <div class="section-label">Pass 3 Prompt Rules (2026-06-16)</div>
+  <div class="section-label">Pass 3 Prompt Rules</div>
 
   <div class="block">
     <div class="block-body">
@@ -186,14 +207,15 @@
   </div>
 
   <div class="notice">
-    Quality ceiling is not prompt-addressable. Story selection, hallucination on complex entities, and thin content are model limitations. PRJ-004 addresses content-filtering failures via model routing.
+    PRJ-003 decisions D1–D3 are closed (2026-11-28; cache schema documented, live script baselined). Daily production QA, Tier 1/2 patches, and Pass 4 ARC caching are managed in PRJ-018; distillation and CPU-ARC caching research live in PRJ-008.
   </div>
 
-  <div class="tag">GEMMA 12B</div>
-  <div class="tag">MULTI-PASS</div>
-  <div class="tag">OLLAMA</div>
-  <div class="tag">GMAIL API</div>
-  <div class="tag">3 FEEDS</div>
+  <div class="tag">FOUR-PASS</div>
+  <div class="tag">4 FEEDS</div>
+  <div class="tag">GEMMA 4</div>
+  <div class="tag">PASS 4 QA</div>
+  <div class="tag">ARC CACHE</div>
+  <div class="tag">PRJ-018</div>
 
   <div class="section-label">Pipeline Schematic</div>
 
@@ -201,21 +223,21 @@
 
     <div class="node">
       <div class="node-tag">Stage 01 // Ingest</div>
-      <div class="node-title">Content Source</div>
-      <div class="node-detail">Structured feeds, retrieved and parsed by ingest module</div>
+      <div class="node-title">4 Curated Feeds</div>
+      <div class="node-detail">Finance · Newsletter · Creative · DeFi retrieved via Gmail API</div>
     </div>
 
     <div class="conn">
       <div class="conn-line"></div>
-      <div class="conn-label">fetch module</div>
+      <div class="conn-label">triage cache (SHA-1)</div>
       <div class="conn-line" style="height:10px"></div>
       <div class="conn-arrow"></div>
     </div>
 
     <div class="node">
-      <div class="node-tag">Stage 02 // Route</div>
-      <div class="node-title">Script Router</div>
-      <div class="node-detail">Feed classification; model selected by content type</div>
+      <div class="node-tag">Stage 02 // Pass 1 &amp; 2</div>
+      <div class="node-title">Hybrid Triage &amp; Depth Router</div>
+      <div class="node-detail">PRJ-004 June 2026 baseline selects analysis model by feed type</div>
     </div>
 
     <div class="split-wrap">
@@ -229,21 +251,23 @@
 
     <div class="model-row">
       <div class="model-card model-a">
-        <div class="model-card-tag">Model A // Primary</div>
-        <div class="model-card-name">LOCAL LLM A</div>
+        <div class="model-card-tag">Pass 3 // Writer</div>
+        <div class="model-card-name">GEMMA4:12B-MLX</div>
         <div>
-          <span class="feed-pill green">Feed Type 01</span>
-          <span class="feed-pill green">Feed Type 02</span>
+          <span class="feed-pill green">All 4 Feeds (P3)</span>
+          <span class="feed-pill green">Creative (P1–P3)</span>
         </div>
-        <div class="model-note">Fast inference. Conservative alignment acceptable for these feed types.</div>
+        <div class="model-note">Full-length spoken prose + glossary cache (SHA-256). Fail-closed length guard active.</div>
       </div>
       <div class="model-card model-b">
-        <div class="model-card-tag">Model B // Contested</div>
-        <div class="model-card-name">LOCAL LLM B</div>
+        <div class="model-card-tag">Pass 1+2 // Analysis</div>
+        <div class="model-card-name">DEEPSEEK-R1:14B</div>
         <div>
-          <span class="feed-pill blue">Feed Type 03</span>
+          <span class="feed-pill blue">Newsletter</span>
+          <span class="feed-pill blue">Finance</span>
+          <span class="feed-pill blue">DeFi</span>
         </div>
-        <div class="model-note">Reasoning model. Less filtered on contested content. Chain-of-thought stripped before handoff.</div>
+        <div class="model-note">Unfiltered reasoning on political and financial sources. &lt;think&gt; blocks stripped before handoff.</div>
       </div>
     </div>
 
@@ -255,10 +279,10 @@
       <div class="merge-arrow"></div>
     </div>
 
-    <div class="node">
-      <div class="node-tag">Stage 03 // Compile</div>
-      <div class="node-title">Script Output</div>
-      <div class="node-detail">Plain text, normalised and passed to synthesis stage</div>
+    <div class="node node-qa">
+      <div class="node-tag">Stage 03 // Pass 4 QA</div>
+      <div class="node-title">pass4_qa.py (gemma4:e4b)</div>
+      <div class="node-detail">QA &amp; novelty rewriting · deterministic guards · Phase C/A cache staged</div>
     </div>
 
     <div class="conn">
@@ -268,8 +292,8 @@
 
     <div class="node node-tts">
       <div class="node-tag">Stage 04 // Synthesise</div>
-      <div class="node-title">Text-to-Speech Engine</div>
-      <div class="node-detail">Neural voice synthesis, local, no upstream dependency</div>
+      <div class="node-title">Kokoro Text-to-Speech</div>
+      <div class="node-detail">Local neural voice synthesis, no upstream API dependency</div>
     </div>
 
     <div class="conn">
@@ -278,21 +302,17 @@
     </div>
 
     <div class="node">
-      <div class="node-tag">Stage 05 // Serve</div>
-      <div class="node-title">HTTP Output</div>
-      <div class="node-detail">Audio served over local network, RSS-compatible</div>
+      <div class="node-tag">Stage 05 // Publish</div>
+      <div class="node-title">R2 Audio + RSS Feeds</div>
+      <div class="node-detail">Audio uploaded to Cloudflare R2; RSS XML published via GitHub Pages</div>
     </div>
 
   </div>
 
-  <div class="notice">
-    Model B is evaluated on a per-feed basis. Where Model A produces hedged or incomplete output on contested content, the router substitutes Model B and strips reasoning trace before synthesis. Both models run locally. No inference leaves the node.
-  </div>
-
   <footer>
     <div class="footer-row">
-      <span>DOOMSDAY COMPUTE // PRJ-003</span>
-      <span>v5 CONFIRMED 2026-06-12</span>
+      <span>DOOMSDAY COMPUTE // PRJ-003 (+ PRJ-018)</span>
+      <span>4-PASS · 4 FEEDS · UPDATED 2026-11-28</span>
     </div>
   </footer>
 

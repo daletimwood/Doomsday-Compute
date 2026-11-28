@@ -26,7 +26,7 @@
   .uptime-bar { margin-top:10px; font-size:10px; color:var(--text-dim); border-top:1px solid var(--border); padding-top:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
   .uptime-bar span { color:var(--green-hi); }
   .nav-back { margin:18px 0 0; font-size:10px; }
-  .nav-back a { color:var(--amber-dim); text-decoration:none; letter-spacing:2px; text-transform:uppercase; border:1px solid var(--border); padding:2px 8px; }
+  .nav-back a { color:var(--amber-dim); text-decoration:none; letter-spacing:2px; text-transform:uppercase; border:1px solid var(--border); padding:2px 8px; margin-right:8px; }
   .nav-back a:hover { color:var(--amber); border-color:var(--amber-dim); }
   .section-label { font-size:10px; letter-spacing:5px; color:var(--text-dim); text-transform:uppercase; border-bottom:1px solid var(--border); padding-bottom:4px; margin:28px 0 16px; }
   .prj-id { font-size:10px; color:var(--text-dim); letter-spacing:3px; margin-bottom:4px; }
@@ -59,66 +59,71 @@
     <div class="site-id">DOOMSDAY COMPUTE<span class="cursor"></span></div>
     <div class="site-sub">Project Detail // PRJ-001 Chat Agent</div>
     <div class="uptime-bar">
-      <span>STATUS: LIVE v1.3</span>
+      <span>STATUS: LIVE v1.4.0</span>
       <span>|</span>
       <span>HOST: [LOCAL-NODE]:8080</span>
       <span>|</span>
-      <span>MODELS: 2 LOCAL + 1 CLOUD</span>
+      <span>MODELS: 1 LOCAL + HAIKU + CLAUDE</span>
       <span>|</span>
       <span>SINCE: 2026-05-04</span>
     </div>
   </header>
 
-  <div class="nav-back"><a href="index.html">← INDEX</a></div>
+  <div class="nav-back">
+    <a href="index.html">← INDEX</a>
+    <a href="project-9.html">DOOMSDAY VAULT (PRJ-009) →</a>
+  </div>
 
   <div class="section-label">Overview</div>
 
-  <div class="prj-id">PRJ-001 // HYPER EFFICIENT CHAT AGENT <span class="live-badge">LIVE</span></div>
+  <div class="prj-id">PRJ-001 // HYPER EFFICIENT CHAT AGENT <span class="live-badge">LIVE v1.4.0</span></div>
   <div class="prj-title">Local-First Chat Routing</div>
 
   <div class="body-text">
-    <p>FastAPI app on the Mac Mini. Query enters, intent classified, model selected. Local inference handles ~80% of load for free. Cloud escalation reserved for genuinely complex queries. Accessible on LAN and via WireGuard from anywhere.</p>
+    <p>FastAPI app on the Mac Mini. Every query gets a free local first pass from Gemma 4 (<code>gemma4:e4b</code>) on Gibran over a loopback SSH tunnel (<code>127.0.0.1:7777</code>). Jev cloud classification (<code>JEV_ENABLED=true</code>) with local keyword fallback and a per-message <code>/local</code> bypass selects the handler, escalating only when needed. Accessible on LAN and via WireGuard from anywhere, with Doomsday Vault (PRJ-009) integration for <code>/proposals</code>, <code>/todos</code>, <code>/themes</code>, one-shot Save to vault, and <code>/new</code> conversation reset.</p>
   </div>
 
   <div class="section-label">Routing Logic</div>
 
   <table class="route-table">
-    <tr><td>Search trigger + SearxNG</td><td>Gemma + SearxNG local search → escalate if uncertain</td></tr>
-    <tr><td>Search trigger, no SearxNG</td><td>Claude + web search</td></tr>
-    <tr><td>Complex trigger word or &gt;200 chars</td><td>Claude claude-sonnet-4-6</td></tr>
-    <tr><td>Gemma uncertainty signal</td><td>Auto-escalate to Claude + web search</td></tr>
-    <tr><td>Default</td><td>Ollama gemma4:12b-mlx (free, local)</td></tr>
+    <tr><td>Default (<code>chat</code>)</td><td>Ollama <code>gemma4:e4b</code> local first-pass answer (free, zero cloud calls)</td></tr>
+    <tr><td><code>verify</code> / "please confirm"</td><td>Wikipedia REST summary + local Ollama answer</td></tr>
+    <tr><td><code>expand</code> / "tell me more"</td><td>Claude Haiku (<code>claude-haiku-4-5</code>) expansion</td></tr>
+    <tr><td><code>deepresearch</code> / <code>/deepresearch</code></td><td>Parallel Web Search (or SearxNG fallback) → Claude Haiku synthesis, or Claude + web_search</td></tr>
+    <tr><td>Per-message bypass</td><td>UI <code>local only</code> toggle or <code>/local</code> prefix bypasses Jev router</td></tr>
   </table>
 
   <div class="section-label">Models</div>
 
   <div class="block">
-    <div class="block-label">Local: Primary</div>
-    <div class="block-title">GEMMA4:12B-MLX</div>
-    <div class="block-body">MLX-optimised, Apple Silicon. Handles default and search queries. Free per call.</div>
+    <div class="block-label">Local: Primary (via loopback SSH tunnel)</div>
+    <div class="block-title">GEMMA4:E4B</div>
+    <div class="block-body">Runs on Gibran (<code>127.0.0.1:7777</code>). Handles first-pass answers and default chat queries for free.</div>
   </div>
 
   <div class="block">
-    <div class="block-label">Local: Reasoning</div>
-    <div class="block-title">DEEPSEEK-R1:8B</div>
-    <div class="block-body">5.2B params, Q4_K_M. Not in primary routing; available as override.</div>
+    <div class="block-label">Cloud: Fast Synthesis &amp; Expansion</div>
+    <div class="block-title">CLAUDE HAIKU 4.5 + PARALLEL / SEARXNG</div>
+    <div class="block-body">Expands complex prompts and synthesises Parallel Web Search (or SearxNG) deepresearch results.</div>
   </div>
 
   <div class="block">
-    <div class="block-label">Cloud: Escalation</div>
+    <div class="block-label">Cloud: Full Escalation</div>
     <div class="block-title">CLAUDE SONNET 4.6</div>
-    <div class="block-body">Paid. Reserved for complex queries and search escalations where Gemma returns uncertainty signals. API key in .env.</div>
+    <div class="block-body">Paid fallback when local Ollama is unreachable or search APIs return no results. Key loaded from <code>chmod 600</code> <code>.env</code>.</div>
   </div>
 
-  <div class="section-label">Key Files</div>
+  <div class="section-label">Routes &amp; Key Files</div>
 
   <div class="block">
     <div class="block-body">
-      <code>chat_app.py</code>: FastAPI app, routing, escalation, inline HTML UI<br>
-      <code>.env</code>: all config and secrets; single source of truth<br>
-      <code>start_chat.sh</code>: venv + deps + server<br>
-      <code>history.db</code>: SQLite store from 2026-05-04; full untruncated responses<br>
-      <code>[launchd plist]</code>: launchd
+      <code>/</code>, <code>/proposals</code>, <code>/todos</code>, <code>/themes</code>, <code>/health</code>, <code>/history</code><br>
+      <code>chat_app.py</code>: FastAPI app, CSRF/Origin/Host guards, routing, inline HTML UIs (v1.4.0 hardened under Control 2.3)<br>
+      <code>vault_features.py</code>: session auto-promotion, Save to vault export, todos, themes reader, Tier 0 secret scan<br>
+      <code>proposal_review.py</code>: vault proposal approval/rejection against <code>VAULT_LOCAL_PATH</code><br>
+      <code>.env</code>: <code>chmod 600</code> config (never exported to child git processes)<br>
+      <code>start_chat.sh</code>: Control 2.3 launcher (<code>python -I</code>, no runtime pip install)<br>
+      <code>~/Infrastructure/data/doomsday-chat/history.db</code>: UTC-timestamped SQLite store
     </div>
   </div>
 
@@ -131,21 +136,23 @@
   <div class="block">
     <div class="block-body">
       Streaming responses (SSE) for faster perceived latency<br>
-      <code>/new</code> endpoint to reset conversation from UI<br>
-      <code>ollama_model</code> in <code>/health</code> response for model verification
+      Per-response nonce CSP and further UI hardening<br>
+      Notion API integration dropped (Control 3.1 Rule-of-Two avoidance)
     </div>
   </div>
 
   <div class="tag">FASTAPI</div>
   <div class="tag">OLLAMA</div>
+  <div class="tag">PARALLEL</div>
   <div class="tag">SEARXNG</div>
   <div class="tag">WIREGUARD</div>
   <div class="tag">LOCAL-FIRST</div>
+  <div class="tag">CONTROL 2.3</div>
 
   <footer>
     <div class="footer-row">
       <span>DOOMSDAY COMPUTE // PRJ-001</span>
-      <span>LIVE SINCE 2026-05-04</span>
+      <span>LIVE v1.4.0 // SINCE 2026-05-04</span>
     </div>
   </footer>
 

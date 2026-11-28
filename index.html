@@ -151,6 +151,12 @@
 
   .service-body p + p { margin-top: 6px; }
 
+  code {
+    color: var(--green-hi);
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 11px;
+  }
+
   .tag {
     display: inline-block;
     font-size: 9px;
@@ -182,7 +188,7 @@
 
   .service-pending {
     border-left-color: var(--amber-dim);
-    opacity: 0.75;
+    opacity: 0.78;
   }
 
   .service-pending:hover {
@@ -192,6 +198,21 @@
 
   .service-pending .service-title {
     color: var(--amber-dim);
+  }
+
+  .service-archived {
+    border-left-color: var(--border);
+    opacity: 0.72;
+  }
+
+  .service-archived:hover {
+    border-left-color: var(--amber-dim);
+    opacity: 0.95;
+  }
+
+  .service-archived .service-title {
+    color: var(--text);
+    text-shadow: none;
   }
 
   .offline-badge {
@@ -232,6 +253,18 @@
     animation: blink 2.4s step-end infinite;
   }
 
+  .baseline-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    margin-left: 8px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
   @keyframes blink {
     0%, 100% { opacity: 1; }
     50%       { opacity: 0.2; }
@@ -265,16 +298,6 @@
   }
 
   .detail-link:hover { color: var(--amber); border-color: var(--amber-dim); }
-
-  .price-note {
-    font-size: 10px;
-    color: var(--text-dim);
-    border-top: 1px solid var(--border);
-    margin-top: 8px;
-    padding-top: 6px;
-  }
-
-  .price-note em { color: var(--amber-dim); font-style: normal; }
 
   footer {
     border-top: 1px solid var(--border);
@@ -314,9 +337,9 @@
     <div class="site-id">DOOMSDAY COMPUTE<span class="cursor"></span></div>
     <div class="site-sub">Distributed Systems &amp; Local Intelligence // Est. After</div>
     <div class="uptime-bar">
-      <span>NODES: 19 REGISTERED</span>
+      <span>PORTFOLIO: 17 PROJECTS</span>
       <span>|</span>
-      <span>ACTIVE: 3 CONFIRMED</span>
+      <span>VAULT: LIVE (CONTROL 2.3)</span>
       <span>|</span>
       <span>INFERENCE: LOCAL</span>
       <span>|</span>
@@ -331,13 +354,14 @@
   <div class="section-label">Projects // Active</div>
 
   <div class="service">
-    <div class="service-id">PRJ-001 // CHAT ROUTING <span class="live-badge">LIVE v1.3</span></div>
+    <div class="service-id">PRJ-001 // CHAT ROUTING <span class="live-badge">LIVE v1.4.0</span></div>
     <div class="service-title"><a href="project-1.html">Local-First Chat Routing</a></div>
     <div class="service-body">
-      <p>Query enters. Model selected by intent and complexity. Local handles ~80%. Cloud escalation only when local runs out. Free path for most queries. Paid path reserved for genuinely hard problems.</p>
+      <p>Query enters. Local Gemma 4 (<code>gemma4:e4b</code>) answers first over a loopback SSH tunnel to Gibran. Jev cloud classifier (<code>JEV_ENABLED=true</code>) with local keyword fallback and <code>/local</code> bypass routes escalations to Wikipedia verification, Claude Haiku expansion, or Parallel Web Search + Haiku synthesis. Includes Vault integration (<code>/proposals</code>, <code>/todos</code>, <code>/themes</code>, Save to vault, and <code>/new</code>) hardened under Control 2.3.</p>
     </div>
     <div class="tag">FASTAPI</div>
     <div class="tag">OLLAMA</div>
+    <div class="tag">PARALLEL</div>
     <div class="tag">SEARXNG</div>
     <div class="tag">LOCAL-FIRST</div>
     <a href="project-1.html" class="detail-link">→ DETAIL</a>
@@ -346,55 +370,59 @@
   <hr class="rule">
 
   <div class="service">
-    <div class="service-id">PRJ-002 // DISTRIBUTED COMPUTE <span class="live-badge">3 NODES</span></div>
-    <div class="service-title"><a href="project-2.html">Heterogeneous Task Queue</a></div>
+    <div class="service-id">PRJ-009 // KNOWLEDGE VAULT <span class="live-badge">LIVE · PHASE 7+</span></div>
+    <div class="service-title"><a href="project-9.html">Doomsday Vault</a></div>
     <div class="service-body">
-      <p>If it runs Linux and has a network port, it has capacity in it. Celery task queue across Mac, x86, and ARM. 16 Pi Zeros pending rollout. Embarrassingly parallel workloads only.</p>
+      <p>Tamper-evident, append-only knowledge repository for the NWE editorial pipeline and local estate. LUKS-encrypted at rest on Gilbert (holds no models, no API keys); gitolite3 ACL with 9-rule pre-receive hook; Layer 0 SHA-256 baseline manifest of 36 entries (commit <code>9354054</code>); six autonomous agents on Gibran (<code>ingest_agent</code>, <code>entity_agent</code>, <code>today_agent</code>, <code>curator_agent</code>, <code>theme_agent</code>, <code>layer0_check</code>); acceptance tests A2–A19 passed through Phase 7, with Phase 8a hardening at deploy gate.</p>
     </div>
-    <div class="tag">CELERY</div>
-    <div class="tag">REDIS</div>
-    <div class="tag">ARM / X86</div>
-    <div class="tag">SYSTEMD</div>
-    <a href="project-2.html" class="detail-link">→ DETAIL</a>
+    <div class="tag">LUKS</div>
+    <div class="tag">GITOLITE</div>
+    <div class="tag">LAYER 0</div>
+    <div class="tag">6 AGENTS</div>
+    <div class="tag">CONTROL 2.3</div>
+    <a href="project-9.html" class="detail-link">→ DETAIL</a>
   </div>
 
   <hr class="rule">
 
   <div class="service">
-    <div class="service-id">PRJ-003 // PROMPT ENGINEERING <span class="live-badge">v5 PROD</span></div>
+    <div class="service-id">PRJ-018 // DAILY PODCAST PIPELINE <span class="live-badge">LIVE · DAILY</span></div>
+    <div class="service-title"><a href="project-18.html">Daily Podcast Pipeline</a></div>
+    <div class="service-body">
+      <p>Automated daily cron pipeline producing four spoken feeds (finance, newsletter, creative, DeFi) via local Ollama, <code>pass4_qa.py</code> (<code>gemma4:e4b</code>), Kokoro TTS, Cloudflare R2, and GitHub Pages RSS. Includes daily automated QA, replay bench, and staged Tier 1/2 guards plus Pass 4 CPU-ARC cache patch (<code>12/12</code> tests).</p>
+    </div>
+    <div class="tag">4 FEEDS</div>
+    <div class="tag">FOUR-PASS</div>
+    <div class="tag">KOKORO TTS</div>
+    <div class="tag">DAILY QA</div>
+    <div class="tag">ARC CACHE</div>
+    <a href="project-18.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <hr class="rule">
+
+  <div class="service">
+    <div class="service-id">PRJ-003 // PROMPT PIPELINE <span class="live-badge">v5 · 4-PASS</span></div>
     <div class="service-title"><a href="project-3.html">Multi-Pass Prompt Pipeline</a></div>
     <div class="service-body">
-      <p>Three-pass pipeline: triage, depth extraction, writing. Closes the quality gap between a 12B local model and frontier output. ~75% of Claude Sonnet quality at zero marginal cost per run.</p>
+      <p>Four-pass pipeline architecture across four feeds (finance, newsletter, creative, DeFi): triage, depth extraction, script writing, and Pass 4 QA and novelty rewriting (<code>pass4_qa.py</code> using <code>gemma4:e4b</code>). Daily production ops tracked under PRJ-018. CPU-ARC triage and glossary caches shipped 2026-11-27 (~12,000 tokens saved per re-run day).</p>
     </div>
-    <div class="tag">MULTI-PASS</div>
-    <div class="tag">GEMMA 12B</div>
-    <div class="tag">A/B EVAL</div>
+    <div class="tag">FOUR-PASS</div>
+    <div class="tag">4 FEEDS</div>
+    <div class="tag">GEMMA 4</div>
+    <div class="tag">PASS 4 QA</div>
     <a href="project-3.html" class="detail-link">→ DETAIL</a>
   </div>
 
   <hr class="rule">
 
   <div class="service">
-    <div class="service-id">PRJ-004 // MODEL SELECTION <span class="live-badge">HYBRID</span></div>
-    <div class="service-title"><a href="project-4.html">Head-to-Head Model Evaluation</a></div>
+    <div class="service-id">PRJ-008 // DISTILLATION &amp; ARC CACHING <span class="live-badge">TIER 1 SHIPPED</span><span class="baseline-badge">TIER 2 PAUSED</span></div>
+    <div class="service-title"><a href="project-8.html">Distillation &amp; CPU-ARC Caching</a></div>
     <div class="service-body">
-      <p>Head-to-head model evaluation on a real workload. Not benchmarks. Hybrid architecture confirmed: DeepSeek for analysis, Gemma for prose. Routes contested content to the less-filtered model.</p>
+      <p>LoRA distillation targeting a fine-tuned <code>Qwen2.5-3B</code> student to replace <code>Gemma4:12b-mlx</code> in Pass 3 (333–334 training pairs as of July 2026; Tier 2 nightly pair collection paused 2026-11-28 pending repurposing review) alongside CPU-ARC reasoning caching (<code>arXiv:2611.09891v1</code>). Standalone demo shipped to GitHub (<code>cpu-arc-demo</code>, commit <code>5e3ff6f</code>, 13/13 tests pass). CPU-ARC caching shipped 2026-11-27 — ~12,000 tokens saved per re-run day.</p>
     </div>
-    <div class="tag">DEEPSEEK</div>
-    <div class="tag">GEMMA</div>
-    <div class="tag">ROUTING</div>
-    <div class="tag">CONTESTED CONTENT</div>
-    <a href="project-4.html" class="detail-link">→ DETAIL</a>
-  </div>
-
-  <hr class="rule">
-
-  <div class="service">
-    <div class="service-id">PRJ-008 // DISTILLATION <span class="live-badge">ADAPTER v1</span></div>
-    <div class="service-title"><a href="project-8.html">Teacher-Student Training</a></div>
-    <div class="service-body">
-      <p>Teacher-student training. Claude writes; Qwen learns the style. Replaces a three-pass pipeline with a single inference call. 329 training pairs. Nightly loop accumulating Claude-teacher examples.</p>
-    </div>
+    <div class="tag">CPU-ARC</div>
     <div class="tag">QWEN 3B</div>
     <div class="tag">LORA</div>
     <div class="tag">MLX</div>
@@ -402,17 +430,107 @@
     <a href="project-8.html" class="detail-link">→ DETAIL</a>
   </div>
 
-  <div class="section-label">Projects // In Development</div>
+  <hr class="rule">
+
+  <div class="service">
+    <div class="service-id">PRJ-019 // PUBLICATION &amp; INFRASTRUCTURE <span class="live-badge">LIVE · 3 SURFACES</span></div>
+    <div class="service-title"><a href="project-19.html">NWE Publication and Infrastructure</a></div>
+    <div class="service-body">
+      <p>New World Economics: live macro-economic publication covering AI, automation, and structural change across GitHub Pages, weekly beehiiv newsletter, and LinkedIn daily brief. Runs a 5-step Sunday editorial and QA pipeline backed by the Doomsday Vault (PRJ-009) under strict Zero-Trust content boundaries.</p>
+    </div>
+    <div class="tag">GITHUB PAGES</div>
+    <div class="tag">BEEHIIV</div>
+    <div class="tag">EDITORIAL QA</div>
+    <div class="tag">ZERO-TRUST</div>
+    <a href="project-19.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <hr class="rule">
+
+  <div class="service">
+    <div class="service-id">PRJ-013 // SOVEREIGN TRAVEL ROUTER <span class="live-badge">DEPLOYED</span></div>
+    <div class="service-title"><a href="project-13.html">TravelPi</a></div>
+    <div class="service-body">
+      <p>Portable Raspberry Pi CM5 travel router providing LTE uplink, hotel WiFi WAN failover with timed captive-portal bypass, key-only SSH, and a WireGuard + <code>nftables</code> kill-switch tunnel back to Gilbert. Full hardening deployed 2026-11-27 with Layer 0 SHA-256 baseline recorded.</p>
+    </div>
+    <div class="tag">CM5</div>
+    <div class="tag">LTE / WIFI WAN</div>
+    <div class="tag">WIREGUARD</div>
+    <div class="tag">NFTABLES</div>
+    <a href="project-13.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <hr class="rule">
+
+  <div class="service">
+    <div class="service-id">PRJ-010 // MEDIA INFRASTRUCTURE <span class="live-badge">LIVE</span></div>
+    <div class="service-title"><a href="project-10.html">Local Music Server</a></div>
+    <div class="service-body">
+      <p>Self-contained CD ripping and lossless FLAC streaming pipeline: Whipper on Gibran rips optical media and syncs over SSH to Gilbert's external storage mount, streamed via Navidrome (Subsonic protocol) to mobile clients. Mount-guard and privilege-isolation hardening spec confirmed.</p>
+    </div>
+    <div class="tag">WHIPPER</div>
+    <div class="tag">FLAC</div>
+    <div class="tag">NAVIDROME</div>
+    <div class="tag">RSYNC</div>
+    <a href="project-10.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <hr class="rule">
+
+  <div class="service">
+    <div class="service-id">PRJ-011 // HOME AUTOMATION <span class="live-badge">LIVE · OS 17.1</span></div>
+    <div class="service-title"><a href="project-11.html">Home Assistant</a></div>
+    <div class="service-body">
+      <p>Local home automation hub integrating FoxESS solar/battery, Octopus Energy tariff, Hypervolt EV charger, Tuya immersion heater, Hive lighting, and a CM4 MQTT irrigation controller (<code>gardenerpi</code>). Fail-safe relay hardening staged (<code>6/6</code> tests); off-host backup target under <code>D4</code> decision.</p>
+    </div>
+    <div class="tag">HOME ASSISTANT</div>
+    <div class="tag">MQTT</div>
+    <div class="tag">SOLAR / EV</div>
+    <div class="tag">IRRIGATION</div>
+    <a href="project-11.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <div class="section-label">Projects // Research &amp; In Development</div>
 
   <div class="service service-pending">
-    <div class="service-id">PRJ-006 // DOMAIN MODEL <span class="pending-badge">TRAINING</span></div>
+    <div class="service-id">PRJ-015 // DECISION ARCHITECTURE <span class="pending-badge">ACTIVE RESEARCH</span></div>
+    <div class="service-title"><a href="project-15.html">Judgment Premium</a></div>
+    <div class="service-body">
+      <p>Standalone decision-leverage framework and 8-persona executive board architecture targeting asymmetric, non-consensus judgment where AI commoditises prediction. Category locked as Judgment Premium; rubric, bias-resistance mechanisms, and governance protocols defined.</p>
+    </div>
+    <div class="tag">RUBRIC v0</div>
+    <div class="tag">ASYMMETRY</div>
+    <div class="tag">BOARD PERSONAS</div>
+    <div class="tag">RESEARCH</div>
+    <a href="project-15.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <hr class="rule">
+
+  <div class="service service-pending">
+    <div class="service-id">PRJ-012 // ALIGNMENT &amp; RSI <span class="pending-badge">RESEARCH</span></div>
+    <div class="service-title"><a href="project-12.html">Neptune's Staircase</a></div>
+    <div class="service-body">
+      <p>Recursive self-improvement architecture on a clean <code>Qwen3:8B</code> base where containment precedes capability: an 8-point ethical and epistemic frame embedded at fine-tuning time. Clean-base scope (<code>D2</code>) closed and 50-dilemma anchor benchmark (<code>D3</code>) agreed; seed and fuse-probe authorship in progress.</p>
+    </div>
+    <div class="tag">QWEN3 8B</div>
+    <div class="tag">CONTAINMENT</div>
+    <div class="tag">50 DILEMMAS</div>
+    <div class="tag">RESEARCH</div>
+    <a href="project-12.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <hr class="rule">
+
+  <div class="service service-pending">
+    <div class="service-id">PRJ-006 // DOMAIN MODEL <span class="pending-badge">EVAL &amp; QUARANTINE</span></div>
     <div class="service-title"><a href="project-6.html">Offline Head of Commercial</a></div>
     <div class="service-body">
-      <p>QLoRA fine-tune on a private 6.2M-word corpus. Target: narrow domain expert that outperforms 14B generalists on this specific domain. Nightly synthetic data loop running. v2 adapter trained.</p>
+      <p>QLoRA fine-tune on a private 6.2M-word corpus. Target: narrow domain expert that outperforms 14B generalists on commercial judgment. v2 adapter trained on <code>Qwen2.5-7B</code>; corpus quarantine to an encrypted disk image approved 2026-11-28 pending source-disjoint <code>D1</code> benchmark runs.</p>
     </div>
     <div class="tag">QLORA</div>
     <div class="tag">QWEN 7B</div>
-    <div class="tag">SYNTHETIC DATA</div>
+    <div class="tag">EVAL GATE</div>
     <div class="tag">MLX</div>
     <a href="project-6.html" class="detail-link">→ DETAIL</a>
   </div>
@@ -420,10 +538,10 @@
   <hr class="rule">
 
   <div class="service service-pending">
-    <div class="service-id">PRJ-005 // AI + BUILD <span class="pending-badge">CONCEPT</span></div>
+    <div class="service-id">PRJ-005 // AI + BUILD <span class="pending-badge">CONCEPT · HOLD</span></div>
     <div class="service-title"><a href="project-5.html">Hephaestus: Local AI as Engineering Assistant</a></div>
     <div class="service-body">
-      <p>Verbal brief to build spec. No internet, no suppliers. Local AI as the only design consultant. Binding constraint: decision quality and time. The forge god builds things with fire, not from it.</p>
+      <p>Verbal brief to build spec. No internet, no suppliers. Local AI as the only design consultant. Binding constraint: decision quality and time. Held awaiting <code>D1</code> project brief (first use case, I/O format, target local model).</p>
     </div>
     <div class="tag">SPEC GEN</div>
     <div class="tag">BOM</div>
@@ -437,13 +555,58 @@
     <div class="service-id">PRJ-007 // VOICE MODEL <span class="offline-badge">PENDING PRJ-006</span></div>
     <div class="service-title"><a href="project-7.html">Offline Podcast Generator</a></div>
     <div class="service-body">
-      <p>Voice layer on top of the Project 6 domain model. Weekly commercial takes in the operator's trained voice, generated from curated newsletters and deal news. Requires the fine-tuned model to have a recognisable voice first.</p>
+      <p>Voice layer on top of the PRJ-006 domain model for weekly commercial takes in the operator's trained voice. Blocked on PRJ-006 sign-off; existing PDF-to-audio Reading watcher formally added to scope as Stage 0 infrastructure.</p>
     </div>
     <div class="tag">VOICE MODEL</div>
-    <div class="tag">GMAIL API</div>
-    <div class="tag">PODCAST</div>
+    <div class="tag">KOKORO TTS</div>
+    <div class="tag">STAGE 0</div>
     <div class="tag">BLOCKED</div>
     <a href="project-7.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <div class="section-label">Projects // Baseline &amp; Parked</div>
+
+  <div class="service service-archived">
+    <div class="service-id">PRJ-004 // MODEL EVALUATION <span class="baseline-badge">BASELINE · JUN 2026</span></div>
+    <div class="service-title"><a href="project-4.html">Head-to-Head Model Evaluation</a></div>
+    <div class="service-body">
+      <p>Evaluation concluded June 2026 and is now embedded operational baseline in PRJ-003: <code>DeepSeek-R1:14b</code> for Pass 1+2 (triage and depth), <code>Gemma4:12b-mlx</code> for Pass 3 (script writing). Maintenance mode; future re-evaluation trigger criteria closed 2026-11-28.</p>
+    </div>
+    <div class="tag">BASELINE</div>
+    <div class="tag">DEEPSEEK</div>
+    <div class="tag">GEMMA</div>
+    <div class="tag">MAINTENANCE</div>
+    <a href="project-4.html" class="detail-link">→ HISTORICAL RECORD</a>
+  </div>
+
+  <hr class="rule">
+
+  <div class="service service-archived">
+    <div class="service-id">PRJ-002 // DISTRIBUTED COMPUTE <span class="baseline-badge">PARKED</span></div>
+    <div class="service-title"><a href="project-2.html">Heterogeneous Task Queue</a></div>
+    <div class="service-body">
+      <p>Celery and Redis task queue scoped to the Raspberry Pi cluster (16 Pi Zeros pending rollout; Gibran excluded). Security and log-rotation decisions (<code>D1</code>–<code>D3</code>) closed 2026-11-23; project parked pending LLM-to-deterministic-CPU direction.</p>
+    </div>
+    <div class="tag">CELERY</div>
+    <div class="tag">REDIS</div>
+    <div class="tag">PI CLUSTER</div>
+    <div class="tag">PARKED</div>
+    <a href="project-2.html" class="detail-link">→ DETAIL</a>
+  </div>
+
+  <hr class="rule">
+
+  <div class="service service-archived">
+    <div class="service-id">PRJ-014 // SOVEREIGN MOBILE STACK <span class="baseline-badge">PARKED</span></div>
+    <div class="service-title"><a href="project-14.html">Sovereign Mobility</a></div>
+    <div class="service-body">
+      <p>GrapheneOS mobile stack paired with self-hosted estate services (Syncthing, Vaultwarden, Immich, Paperless-ngx, Caddy) and TravelPi (PRJ-013). Architecture defined; hardware acquisition and host checks parked 2026-11-28.</p>
+    </div>
+    <div class="tag">GRAPHENEOS</div>
+    <div class="tag">SELF-HOSTED</div>
+    <div class="tag">WIREGUARD</div>
+    <div class="tag">PARKED</div>
+    <a href="project-14.html" class="detail-link">→ DETAIL</a>
   </div>
 
   <div class="section-label">Contact</div>
@@ -460,11 +623,11 @@
   <footer>
     <div class="footer-row">
       <span>DOOMSDAY COMPUTE // ALL RIGHTS RESERVED WHERE APPLICABLE</span>
-      <span>SERVER: MAC MINI // NGINX LOCAL</span>
+      <span>SERVER: MAC MINI // GITHUB PAGES MIRROR</span>
     </div>
     <div class="footer-row">
-      <span>8 PROJECTS // 3 ACTIVE // 2 TRAINING // 1 CONCEPT // 1 BLOCKED</span>
-      <span>BEST VIEWED IN ANY BROWSER THAT STILL RUNS</span>
+      <span>17 PROJECTS // 9 ACTIVE // 5 RESEARCH &amp; IN DEV // 1 BASELINE // 2 PARKED</span>
+      <span>UPDATED 2026-11-28 // BEST VIEWED IN ANY BROWSER THAT STILL RUNS</span>
     </div>
   </footer>
 

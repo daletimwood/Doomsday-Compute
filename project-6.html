@@ -50,10 +50,10 @@
   .run-card { flex:1; border:1px solid var(--border); padding:10px 14px; }
   .run-card .r-label { font-size:9px; letter-spacing:3px; text-transform:uppercase; margin-bottom:4px; }
   .run-card.failed .r-label { color:var(--red-hi); }
-  .run-card.running .r-label { color:var(--amber-dim); }
+  .run-card.running .r-label { color:var(--green-hi); }
   .run-card .r-name { font-family:'VT323',monospace; font-size:18px; letter-spacing:1px; margin-bottom:4px; }
   .run-card.failed .r-name { color:var(--red-hi); }
-  .run-card.running .r-name { color:var(--amber-dim); }
+  .run-card.running .r-name { color:var(--green-hi); }
   .run-card .r-note { font-size:10px; color:var(--text-dim); line-height:1.5; }
   .cursor::after { content:'_'; animation:blink 1.1s step-end infinite; color:var(--amber); }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
@@ -68,13 +68,13 @@
     <div class="site-id">DOOMSDAY COMPUTE<span class="cursor"></span></div>
     <div class="site-sub">Project Detail // PRJ-006 Domain Model</div>
     <div class="uptime-bar">
-      <span>STATUS: TRAINING</span>
+      <span>STATUS: EVAL &amp; QUARANTINE</span>
       <span>|</span>
       <span>CORPUS: 6.2M WORDS</span>
       <span>|</span>
-      <span>SYNTHETIC PAIRS: 1,944+</span>
+      <span>ADAPTER: v2 TRAINED</span>
       <span>|</span>
-      <span>NIGHTLY LOOP: RUNNING</span>
+      <span>UPDATED: 2026-11-28</span>
     </div>
   </header>
 
@@ -82,12 +82,12 @@
 
   <div class="section-label">Overview</div>
 
-  <div class="prj-id">PRJ-006 // OFFLINE HEAD OF COMMERCIAL <span class="train-badge">TRAINING</span></div>
+  <div class="prj-id">PRJ-006 // OFFLINE HEAD OF COMMERCIAL <span class="train-badge">EVAL &amp; QUARANTINE</span></div>
   <div class="prj-title">Offline Head of Commercial</div>
 
   <div class="body-text">
     <p>QLoRA fine-tune on a private 6.2M-word corpus. Target: a narrow domain expert that outperforms 14B generalists on commercial judgment, deal negotiation, and pricing strategy. Not domain knowledge; general LLMs cover that. The gap: institutional judgment, pattern recognition, calibrated decisions when the playbook doesn't apply.</p>
-    <p>Hardware: Mac Mini, 16GB unified memory. MLX (Apple Silicon native) for training.</p>
+    <p>Hardware: Mac Mini, 16GB unified memory. MLX (Apple Silicon native) for training. Adapters remain strictly offline-only.</p>
   </div>
 
   <div class="section-label">Corpus</div>
@@ -106,8 +106,8 @@
       <div class="s-label">Reading Words</div>
     </div>
     <div class="stat-card">
-      <div class="s-num">1,944</div>
-      <div class="s-label">Synthetic Pairs</div>
+      <div class="s-num">550</div>
+      <div class="s-label">Disjoint Eval Split</div>
     </div>
   </div>
 
@@ -132,7 +132,7 @@
 
   <div class="block">
     <div class="block-label">Stage 2: Instruction Fine-Tune</div>
-    <div class="block-body">Synthetic Q&A pairs via DeepSeek-R1:14b. Voice capture via <code>my_answers.md</code>: 100 direct Q&A answers from the operator. 50 direct answers outweigh 1,000 synthetic pairs for voice capture.</div>
+    <div class="block-body">Synthetic Q&amp;A pairs via DeepSeek-R1:14b. Voice capture via <code>my_answers.md</code>: direct Q&amp;A answers from the operator. 50 direct answers outweigh 1,000 synthetic pairs for voice capture.</div>
   </div>
 
   <div class="section-label">Training Runs</div>
@@ -144,37 +144,37 @@
       <div class="r-note">800 iters. "Pipeline" interpreted as software pipeline, not sales. Base model had no commercial domain knowledge.</div>
     </div>
     <div class="run-card running">
-      <div class="r-label">v2: Running</div>
+      <div class="r-label">v2: Trained (Offline-Only)</div>
       <div class="r-name">QWEN2.5-7B</div>
-      <div class="r-note">800 iters. Train loss 1.152 / Val 1.254. Peak 4.58GB. Trending right but still too generic. Adapter: adapters/commercial-v2-7b/</div>
+      <div class="r-note">800 iters. Train loss 1.152 / Val 1.254. Peak 4.58GB. Provenance recorded in <code>v2_provenance.json</code>. Adapter: <code>adapters/commercial-v2-7b/</code></div>
     </div>
   </div>
 
-  <div class="section-label">What's Needed for Voice Shift</div>
+  <div class="section-label">Current Gate (2026-11-28)</div>
 
   <div class="block">
     <div class="block-body">
-      1. Filter <code>training_clean.jsonl</code> (drop first 188 low-quality synthetic examples)<br>
-      2. Operator's own answers in <code>my_answers.md</code> → import via <code>import_answers.py</code><br>
-      3. Retrain: <code>python3 train.py --iters 1000 --dataset corpus/synthetic/training_clean.jsonl --num-layers 32</code>
+      1. <strong>D1 Eval (Ready for Tim):</strong> Run <code>train.py --eval-only</code> then <code>--eval-base</code> on frozen source-disjoint <code>test.jsonl</code> (550 Gmail-only pairs) on Mac Mini before moving the corpus.<br>
+      2. <strong>D3 Quarantine (Approved 2026-11-28):</strong> Move <code>corpus/</code> to a FileVault/encrypted disk image with a checksum manifest; retain eval artefacts (<code>test.jsonl</code>, <code>test_manifest.json</code>, <code>v2_provenance.json</code>, <code>test_sources.json</code>).<br>
+      3. <strong>Downstream:</strong> Unblocks <code>PRJ-007</code> (Offline Podcast Generator) upon voice sign-off; methodology also feeds <code>PRJ-012</code> (Neptune's Staircase).
     </div>
   </div>
 
   <div class="notice">
-    Legal constraint: no competitor pricing data, no routinely captured sensitive company data. Work emails from current employer excluded. Public domain + operator's own reasoning only.
+    Legal constraint: no competitor pricing data, no routinely captured sensitive company data. Work emails from current employer excluded. Private correspondence stays strictly offline and outside agent context windows.
   </div>
 
   <div class="tag">QLORA</div>
   <div class="tag">QWEN 7B</div>
   <div class="tag">MLX</div>
-  <div class="tag">SYNTHETIC DATA</div>
-  <div class="tag">GMAIL API</div>
-  <div class="tag">NIGHTLY LOOP</div>
+  <div class="tag">EVAL GATE</div>
+  <div class="tag">QUARANTINE</div>
+  <div class="tag">OFFLINE-ONLY</div>
 
   <footer>
     <div class="footer-row">
       <span>DOOMSDAY COMPUTE // PRJ-006</span>
-      <span>NIGHTLY LOOP RUNNING</span>
+      <span>ADAPTER v2 · D1–D3 CLOSED 2026-11-28</span>
     </div>
   </footer>
 

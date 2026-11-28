@@ -41,7 +41,7 @@
   code { color:var(--green-hi); font-family:'Share Tech Mono','Courier New',monospace; font-size:11px; }
   .tag { display:inline-block; font-size:9px; letter-spacing:2px; padding:1px 5px; border:1px solid var(--border); color:var(--text-dim); margin-top:8px; margin-right:4px; text-transform:uppercase; }
   .notice { border:1px solid var(--amber-dim); background:var(--amber-lo); padding:10px 14px; margin:20px 0; font-size:11px; color:var(--amber); line-height:1.7; }
-  .notice::before { content:'[NOTE] '; color:var(--amber-dim); }
+  .notice::before { content:'[HOLD] '; color:var(--amber-dim); }
   .can-row { display:flex; gap:12px; margin-top:4px; }
   .can-card { flex:1; border:1px solid var(--border); padding:12px 14px; }
   .can-card .c-label { font-size:9px; letter-spacing:3px; color:var(--green-hi); text-transform:uppercase; margin-bottom:6px; }
@@ -60,11 +60,11 @@
     <div class="site-id">DOOMSDAY COMPUTE<span class="cursor"></span></div>
     <div class="site-sub">Project Detail // PRJ-005 Hephaestus</div>
     <div class="uptime-bar">
-      <span>STATUS: CONCEPT</span>
+      <span>STATUS: CONCEPT · HOLD</span>
       <span>|</span>
       <span>DEFINED: 2026-06-14</span>
       <span>|</span>
-      <span>FIRST STEP: NOT YET TAKEN</span>
+      <span>GATE: D1 PROJECT BRIEF</span>
     </div>
   </header>
 
@@ -72,7 +72,7 @@
 
   <div class="section-label">Overview</div>
 
-  <div class="prj-id">PRJ-005 // HEPHAESTUS: LOCAL AI AS ENGINEERING ASSISTANT <span class="concept-badge">CONCEPT</span></div>
+  <div class="prj-id">PRJ-005 // HEPHAESTUS: LOCAL AI AS ENGINEERING ASSISTANT <span class="concept-badge">CONCEPT · HOLD</span></div>
   <div class="prj-title">Hephaestus: Local AI as Engineering Assistant</div>
 
   <div class="body-text">
@@ -136,7 +136,7 @@
   </div>
 
   <div class="notice">
-    First step: pick a real build project. Run it through local AI: verbal brief to spec to BOM to build sequence. Identify where the model fails vs. where it accelerates.
+    On hold awaiting <code>D1</code> project brief (first concrete use case, input/output format, target local model). Architecture spec will enforce offline-only operation, deterministic checks, and human sign-off gates before any build begins.
   </div>
 
   <div class="tag">LOCAL AI</div>
@@ -148,7 +148,7 @@
   <footer>
     <div class="footer-row">
       <span>DOOMSDAY COMPUTE // PRJ-005</span>
-      <span>CONCEPT / DEFINED 2026-06-14</span>
+      <span>CONCEPT · HOLD // AWAITING D1 BRIEF</span>
     </div>
   </footer>
 
